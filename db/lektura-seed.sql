@@ -92,7 +92,8 @@ VALUES  (3, 1,  CURRENT_DATE - 10, CURRENT_DATE - 9,  CURRENT_DATE - 2,  NULL,  
         (5, 11, CURRENT_DATE - 3,  NULL,              NULL,              NULL,              'Ditolak',             'Tidak Ada',  0),  -- Citra: ditolak pegawai (ada alasan penolakan)
         (4, 7,  CURRENT_DATE - 20, CURRENT_DATE - 19, CURRENT_DATE - 5,  CURRENT_DATE - 6,  'Selesai',             'Tidak Ada',  0),  -- Bima: buku dengan masa pinjam 14 hari
         (4, 12, CURRENT_DATE - 3,  CURRENT_DATE - 2,  CURRENT_DATE + 12, NULL,              'Sedang Dipinjam',     'Tidak Ada',  0),  -- Bima: masa pinjam 14 hari, stok sisa 1
-        (6, 10, CURRENT_DATE - 16, CURRENT_DATE - 15, CURRENT_DATE - 8,  CURRENT_DATE - 9,  'Selesai',             'Tidak Ada',  0);
+        (6, 10, CURRENT_DATE - 16, CURRENT_DATE - 15, CURRENT_DATE - 8,  CURRENT_DATE - 9,  'Selesai',             'Tidak Ada',  0),
+        (5, 14, CURRENT_DATE - 10, CURRENT_DATE - 9,  CURRENT_DATE - 2,  NULL,              'Sedang Dipinjam',     'Tidak Ada',  0);
 
 
 INSERT INTO reviews 
@@ -109,7 +110,6 @@ VALUES  (3,  5, 'Buku menarik dan mudah dipahami.',                             
         (13, 3, 'Cukup membantu sebagai pengantar.',                                        CURRENT_TIMESTAMP - INTERVAL '41 days'),
         (15, 5, 'Mudah dipraktikkan, kebiasaan kecil yang berdampak besar.',                CURRENT_TIMESTAMP - INTERVAL '21 days'),
         (16, 4, 'Ringkas dan praktis.',                                                     CURRENT_TIMESTAMP - INTERVAL '19 days'),
-        (25, 4, 'Pembahasan algoritma disertai ilustrasi yang membantu.',                   CURRENT_TIMESTAMP - INTERVAL '5 days'),
         (27, 5, 'Pengantar filsafat yang ringan dan relevan dengan kehidupan sehari-hari.', CURRENT_TIMESTAMP - INTERVAL '8 days');
 
 
@@ -145,7 +145,7 @@ VALUES
     (4, 25, 'pinjam_disetujui', 'Peminjaman buku "Algoritma dan Struktur Data" telah disetujui. Lama pinjam 14 hari.', TRUE, CURRENT_TIMESTAMP - INTERVAL '19 days'),
     (4, 26, 'pinjam_disetujui', 'Peminjaman buku "Pengantar Ilmu Hukum" telah disetujui. Lama pinjam 14 hari.', TRUE, CURRENT_TIMESTAMP - INTERVAL '2 days'),
     (6, 27, 'pinjam_disetujui', 'Peminjaman buku "Filosofi Teras" telah disetujui. Lama pinjam 7 hari.', TRUE, CURRENT_TIMESTAMP - INTERVAL '15 days'),
-    (3, 1, 'jatuh_tempo', 'Buku "Dasar-Dasar Pemrograman Web" jatuh tempo besok.', TRUE, CURRENT_TIMESTAMP - INTERVAL '3 days'),
+    (3, 1, 'jatuh_tempo', 'Buku "Dasar-Dasar Pemrograman Web" jatuh tempo hari ini. Segera kembalikan agar tidak terkena denda.', TRUE, CURRENT_TIMESTAMP - INTERVAL '3 days'),
     (3, 1, 'denda_baru', 'Buku "Dasar-Dasar Pemrograman Web" telah melewati tanggal jatuh tempo. Denda akan terus bertambah selama buku belum dikembalikan.', FALSE, CURRENT_TIMESTAMP - INTERVAL '1 day'),
     (4, 9, 'jatuh_tempo', 'Buku "Laskar Pelangi" jatuh tempo hari ini. Segera kembalikan agar tidak terkena denda.', FALSE, CURRENT_TIMESTAMP),
     (6, 14, 'jatuh_tempo', 'Buku "Atomic Habits" jatuh tempo besok. Segera kembalikan atau ajukan perpanjangan.', FALSE, CURRENT_TIMESTAMP),
@@ -155,13 +155,22 @@ VALUES
     (8, 12, 'denda_baru', 'Buku "Dasar-Dasar Pemrograman Web" telah dikembalikan setelah melewati tanggal jatuh tempo. Denda keterlambatan masih menunggu pelunasan.', FALSE, CURRENT_TIMESTAMP - INTERVAL '6 days'),
     (6, 18, 'perpanjangan_disetujui', 'Perpanjangan buku "Bumi" disetujui. Masa pinjam bertambah 7 hari.', FALSE, CURRENT_TIMESTAMP - INTERVAL '4 days'),
     (5, 20, 'perpanjangan_ditolak', 'Perpanjangan buku "Bumi Manusia" ditolak. Kembalikan buku sebelum jatuh tempo.', FALSE, CURRENT_TIMESTAMP - INTERVAL '1 day'),
-    (5, 24, 'pinjam_ditolak', 'Pengajuan buku "Fisika Dasar Universitas" ditolak. Alasan: kartu identitas belum dibawa saat verifikasi.', FALSE, CURRENT_TIMESTAMP - INTERVAL '3 days');
+    (5, 24, 'pinjam_ditolak', 'Pengajuan buku "Fisika Dasar Universitas" ditolak. Alasan: kartu identitas belum dibawa saat verifikasi.', FALSE, CURRENT_TIMESTAMP - INTERVAL '3 days'),
+    (5, 28, 'pinjam_disetujui', 'Peminjaman buku "Pemrograman Python untuk Pemula" telah disetujui. Lama pinjam 7 hari.', TRUE, CURRENT_TIMESTAMP - INTERVAL '9 days'),
+    (5, 28, 'jatuh_tempo', 'Buku "Pemrograman Python untuk Pemula" jatuh tempo hari ini. Segera kembalikan agar tidak terkena denda.', TRUE, CURRENT_TIMESTAMP - INTERVAL '2 days'),
+    (5, 28, 'denda_baru', 'Buku "Pemrograman Python untuk Pemula" telah melewati tanggal jatuh tempo. Denda akan terus bertambah selama buku belum dikembalikan.', TRUE, CURRENT_TIMESTAMP - INTERVAL '1 days');
 
 UPDATE loans
 SET status_perpanjangan = 'Diajukan',
     tanggal_pengajuan_perpanjangan = CURRENT_DATE,
     alasan_perpanjangan = 'Masih membutuhkan waktu untuk menyelesaikan bacaan.'
 WHERE id = 1;
+
+UPDATE loans
+SET status_perpanjangan = 'Diajukan',
+    tanggal_pengajuan_perpanjangan = CURRENT_DATE - 2,
+    alasan_perpanjangan = 'Terdapat beberapa yang perlu aku pelajari lagi'
+WHERE id = 28;
 
 UPDATE loans
 SET status_perpanjangan = 'Disetujui',
