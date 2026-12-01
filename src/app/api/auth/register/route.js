@@ -4,17 +4,21 @@ import { query } from '@/lib/db';
 
 
 const FORMAT_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const FORMAT_NIM = /^[A-Za-z]\d{9}$/;
 
 export async function POST(request) {
     const body = await request.json().catch(() => null);
     const nama = body?.nama?.trim();
     const email = body?.email?.trim().toLowerCase();
-    const nim = body?.nim?.trim();
+    const nim = body?.nim?.trim().toUpperCase();
     const password = body?.password;
 
     // --- Validasi ---
     if (!nama || !email || !nim || !password) {
         return NextResponse.json({ pesan: 'Semua data wajib diisi' }, { status: 400 });
+    }
+    if (!FORMAT_NIM.test(nim)) {
+        return NextResponse.json({ pesan: 'Format NIM tidak valid' }, { status: 400 });
     }
     if (!FORMAT_EMAIL.test(email)) {
         return NextResponse.json({ pesan: 'Format email tidak valid' }, { status: 400 });

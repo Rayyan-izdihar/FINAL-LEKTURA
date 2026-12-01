@@ -85,7 +85,7 @@ export default function FormUser({ pengguna, saya, onSukses, onBatal }) {
                 />
             </KolomForm>
 
-            <div className={`grid gap-4 ${form.role === 'mahasiswa' ? '' : "sm:grid-cols-2"}`}>
+            <div className={`grid gap-4 ${(form.role !== 'mahasiswa' || !ubah) ? "sm:grid-cols-2" : ""}`}>
                 <KolomForm
                     label="NIM / nomor identitas"
                     petunjuk={ubah ? 'Tidak dapat diubah.' : 'Harus unik.'}
@@ -101,7 +101,7 @@ export default function FormUser({ pengguna, saya, onSukses, onBatal }) {
                     />
                 </KolomForm>
 
-                {form.role !== 'mahasiswa' && 
+                {(form.role !== 'mahasiswa' || !ubah) && 
                     <KolomForm label="Peran">
                         <select
                             name="role"
@@ -112,13 +112,14 @@ export default function FormUser({ pengguna, saya, onSukses, onBatal }) {
                         >
                             <option value="pegawai">Pegawai</option>
                             <option value="admin">Admin</option>
+                            <option value="mahasiswa" className={ubah ? "hidden" : ""}>Mahasiswa</option>
                         </select>
                     </KolomForm>
                 }
             </div>
 
             {!ubah && (
-                <KolomForm label="Password" petunjuk="Minimal 8 karakter.">
+                <KolomForm label="Password" petunjuk="Minimal 7 karakter.">
                     <input
                         name="password"
                         type="password"

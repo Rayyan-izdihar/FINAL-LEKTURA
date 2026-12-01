@@ -19,7 +19,7 @@ VALUES  ('Administrator',        'admin@kampus.ac.id',   '$2b$10$k4Z7vrr.H3q38w3
         ('Petugas Perpustakaan', 'pegawai@kampus.ac.id', '$2b$10$5gJXuYAGEHw9klAohY.ufuIyPLwbw9X5kUmzP/YhnEmEsD2T4jCl2', 'PGW001',     'pegawai'),
         ('Nadia Putri',          'nadia@kampus.ac.id',   '$2b$10$3/P6p9g1QVvkE8LoQc8Ba.azCkfA1T2B.kGC9qqcojVcXcjhnvgFO', 'H071251001', 'mahasiswa'),  -- terlambat 2 hari (denda berjalan, diblokir) + perpanjangan diajukan sebelum jatuh tempo
         ('Bima Pratama',         'bima@kampus.ac.id',    '$2b$10$vFySQeSmoV7EBiKVXYpiO.DzsvQh2KaheFVJuL.uiAN64pfRkrXPG', 'H071251002', 'mahasiswa'),  -- punya banyak status transaksi
-        ('Citra Lestari',        'citra@kampus.ac.id',   '$2b$10$ykKs0n.n1uWpS8XL5d6h/Ozvh3xEDAps9xENa9E/LY1P/eWewQix.', 'H071251003', 'mahasiswa'),  -- akun bersih, bisa meminjam; ada ulasan yang belum ditulis
+        ('Citra Lestari',        'citra@kampus.ac.id',   '$2b$10$ykKs0n.n1uWpS8XL5d6h/Ozvh3xEDAps9xENa9E/LY1P/eWewQix.', 'H071251003', 'mahasiswa'),  -- ada perpanjangan dilakukan sebelum jatuh tempo, belum disetujui; ada ulasan yang belum ditulis
         ('Dimas Aditya',         'dimas@kampus.ac.id',   '$2b$10$O8KZXFPvMGlF4JJZhdjV.OVer9e01jXrbmXDTgNBfae615/eshYSG', 'H071251004', 'mahasiswa'),  -- pinjaman H-1 dan perpanjangan disetujui
         ('Eka Wulandari',        'eka@kampus.ac.id',     '$2b$10$X.UM95z7r4YXKB/q82ztlePChCK4uBaBj8O80Valocl.eSVKSVuHu', 'H071251005', 'mahasiswa'),  -- AKUN NONAKTIF (uji login ditolak)
         ('Farhan Maulana',       'farhan@kampus.ac.id',  '$2b$10$Byc3WHX.Bc5XU8EEOTheqOX72q8CeKyXtJBm4myIq190HS.8hqMMK', 'H071251006', 'mahasiswa'),  -- denda tertunggak setelah pengembalian telat
@@ -51,7 +51,7 @@ VALUES  ('Dasar-Dasar Pemrograman Web',      '9786020000001', 'Andi Setiawan',  
         ('Fisika Dasar Universitas',         '9786020000011', 'Rina Kusuma',           'Erlangga',        2020, 4, 4, 4, 7,  1000, '/covers/fisika-dasar-universitas.svg'),
         ('Pengantar Ilmu Hukum',             '9786020000012', 'Dedi Prasetyo',         'Sinar Grafika',   2017, 5, 2, 1, 14, 1000, '/covers/pengantar-ilmu-hukum.svg'),  -- stok sisa 1
         ('Rekayasa Perangkat Lunak Praktis', '9786020000013', 'Hendra Wijaya',         'Informatika',     2021, 1, 3, 3, 7,  1000, '/covers/rekayasa-perangkat-lunak-praktis.svg'),
-        ('Pemrograman Python untuk Pemula',  '9786020000014', 'Maya Anggraini',        'Elex Media',      2019, 1, 4, 4, 7,  1000, '/covers/pemrograman-python-untuk-pemula.svg');
+        ('Pemrograman Python untuk Pemula',  '9786020000014', 'Maya Anggraini',        'Elex Media',      2019, 1, 4, 3, 7,  1000, '/covers/pemrograman-python-untuk-pemula.svg');
 
 
 INSERT INTO announcements 
@@ -146,7 +146,7 @@ VALUES
     (4, 26, 'pinjam_disetujui', 'Peminjaman buku "Pengantar Ilmu Hukum" telah disetujui. Lama pinjam 14 hari.', TRUE, CURRENT_TIMESTAMP - INTERVAL '2 days'),
     (6, 27, 'pinjam_disetujui', 'Peminjaman buku "Filosofi Teras" telah disetujui. Lama pinjam 7 hari.', TRUE, CURRENT_TIMESTAMP - INTERVAL '15 days'),
     (3, 1, 'jatuh_tempo', 'Buku "Dasar-Dasar Pemrograman Web" jatuh tempo hari ini. Segera kembalikan agar tidak terkena denda.', TRUE, CURRENT_TIMESTAMP - INTERVAL '3 days'),
-    (3, 1, 'denda_baru', 'Buku "Dasar-Dasar Pemrograman Web" telah melewati tanggal jatuh tempo. Denda akan terus bertambah selama buku belum dikembalikan.', FALSE, CURRENT_TIMESTAMP - INTERVAL '1 day'),
+    (3, 1, 'denda_baru', 'Buku "Dasar-Dasar Pemrograman Web" telah melewati tanggal jatuh tempo. Denda akan terus bertambah selama buku belum dikembalikan.', FALSE, CURRENT_TIMESTAMP - INTERVAL '2 day'),
     (4, 9, 'jatuh_tempo', 'Buku "Laskar Pelangi" jatuh tempo hari ini. Segera kembalikan agar tidak terkena denda.', FALSE, CURRENT_TIMESTAMP),
     (6, 14, 'jatuh_tempo', 'Buku "Atomic Habits" jatuh tempo besok. Segera kembalikan atau ajukan perpanjangan.', FALSE, CURRENT_TIMESTAMP),
     (4, 4, 'denda_baru', 'Buku "Bumi" telah dikembalikan setelah melewati tanggal jatuh tempo. Denda keterlambatan telah dilunasi.', TRUE, CURRENT_TIMESTAMP - INTERVAL '5 days'),
@@ -157,8 +157,8 @@ VALUES
     (5, 20, 'perpanjangan_ditolak', 'Perpanjangan buku "Bumi Manusia" ditolak. Kembalikan buku sebelum jatuh tempo.', FALSE, CURRENT_TIMESTAMP - INTERVAL '1 day'),
     (5, 24, 'pinjam_ditolak', 'Pengajuan buku "Fisika Dasar Universitas" ditolak. Alasan: kartu identitas belum dibawa saat verifikasi.', FALSE, CURRENT_TIMESTAMP - INTERVAL '3 days'),
     (5, 28, 'pinjam_disetujui', 'Peminjaman buku "Pemrograman Python untuk Pemula" telah disetujui. Lama pinjam 7 hari.', TRUE, CURRENT_TIMESTAMP - INTERVAL '9 days'),
-    (5, 28, 'jatuh_tempo', 'Buku "Pemrograman Python untuk Pemula" jatuh tempo hari ini. Segera kembalikan agar tidak terkena denda.', TRUE, CURRENT_TIMESTAMP - INTERVAL '2 days'),
-    (5, 28, 'denda_baru', 'Buku "Pemrograman Python untuk Pemula" telah melewati tanggal jatuh tempo. Denda akan terus bertambah selama buku belum dikembalikan.', TRUE, CURRENT_TIMESTAMP - INTERVAL '1 days');
+    (5, 28, 'jatuh_tempo', 'Buku "Pemrograman Python untuk Pemula" jatuh tempo hari ini. Segera kembalikan agar tidak terkena denda.', TRUE, CURRENT_TIMESTAMP - INTERVAL '3 days'),
+    (5, 28, 'denda_baru', 'Buku "Pemrograman Python untuk Pemula" telah melewati tanggal jatuh tempo. Denda akan terus bertambah selama buku belum dikembalikan.', TRUE, CURRENT_TIMESTAMP - INTERVAL '2 days');
 
 UPDATE loans
 SET status_perpanjangan = 'Diajukan',
@@ -168,7 +168,7 @@ WHERE id = 1;
 
 UPDATE loans
 SET status_perpanjangan = 'Diajukan',
-    tanggal_pengajuan_perpanjangan = CURRENT_DATE - 2,
+    tanggal_pengajuan_perpanjangan = CURRENT_DATE - 3,
     alasan_perpanjangan = 'Terdapat beberapa yang perlu aku pelajari lagi'
 WHERE id = 28;
 

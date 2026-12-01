@@ -10,7 +10,7 @@ import { formatWaktuLalu } from '@/lib/waktuLalu';
 
 // Ikon, warna, dan judul untuk tiap jenis notifikasi (sesuai pilihan di tabel notifications)
 const TAMPILAN = {
-    jatuh_tempo: { ikon: CalendarClock, bulat: 'bg-kuning-muda text-kuning', judul: 'Jatuh tempo besok' },
+    jatuh_tempo: { ikon: CalendarClock, bulat: 'bg-kuning-muda text-kuning', judul: 'Pengingat jatuh tempo' },
     denda_baru: { ikon: Wallet, bulat: 'bg-koral/10 text-koral-tua', judul: 'Denda tercatat' },
     pinjam_disetujui: { ikon: CircleCheck, bulat: 'bg-hijau-muda text-hijau', judul: 'Peminjaman disetujui' },
     pinjam_ditolak: { ikon: CircleX, bulat: 'bg-koral/10 text-koral-tua', judul: 'Peminjaman ditolak' },

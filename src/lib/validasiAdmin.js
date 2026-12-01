@@ -6,6 +6,9 @@
 export const DAFTAR_ROLE = ['admin', 'pegawai', 'mahasiswa'];
 
 const FORMAT_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const FORMAT_NIM = /^[A-Za-z]\d{9}$/;
+const FORMAT_ID_ADM = /^ADM\d{3}$/;
+const FORMAT_ID_PGW = /^PGW\d{3}$/;
 
 function teks(nilai) {
     return (nilai ?? '').toString().trim();
@@ -16,7 +19,7 @@ export function validasiUser(body, { ubah = false } = {}) {
     const nama = teks(body?.nama);
     const email = teks(body?.email).toLowerCase();
     const role = teks(body?.role);
-    const nim = teks(body?.nim);
+    const nim = teks(body?.nim).toUpperCase();
     const password = (body?.password ?? '').toString();
 
     if (!nama || !email || !role) return { pesan: 'Semua data wajib diisi' };
@@ -31,7 +34,13 @@ export function validasiUser(body, { ubah = false } = {}) {
         return { data: { nama, email, role, aktif: body.aktif } };
     }
 
-    if (nim.length > 30) return { pesan: 'Nomor identitas maksimal 30 karakter' };
+    if (role === 'mahasiswa' && !FORMAT_NIM.test(nim)) {
+        return { pesan: 'Format NIM tidak valid' };
+    } else if ((role === 'pegawai' && !FORMAT_ID_PGW.test(nim)) || (role === 'admin' && !FORMAT_ID_ADM.test(nim))) {
+        return { pesan: 'Format Nomor Identitas tidak valid' };
+    }
+    ;
+
     if (password.length < 8) return { pesan: 'Password minimal 8 karakter' };
     return { data: { nama, email, role, nim, password } };
 }

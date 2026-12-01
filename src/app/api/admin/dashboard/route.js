@@ -17,7 +17,9 @@ export async function GET() {
                 (SELECT COUNT(*)::int FROM users WHERE role = 'mahasiswa') AS total_mahasiswa,
                 (SELECT COUNT(*)::int FROM loans WHERE status = 'Sedang Dipinjam') AS transaksi_aktif,
                 (SELECT COALESCE(SUM(jumlah_denda), 0) FROM loans WHERE status_denda = 'Lunas') AS denda_lunas,
-                (SELECT COUNT(*)::int FROM loans WHERE status_denda = 'Tertunggak') AS denda_tertunggak`
+                (SELECT COUNT(*)::int FROM loans WHERE status_denda = 'Tertunggak' 
+                    OR ((status = 'Sedang Dipinjam' AND CURRENT_DATE > tanggal_jatuh_tempo)
+                    AND (status_perpanjangan = 'Diajukan' AND tanggal_pengajuan_perpanjangan > tanggal_jatuh_tempo))) AS denda_tertunggak`
         );
 
         // Jumlah transaksi per status, untuk grafik batang

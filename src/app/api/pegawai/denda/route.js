@@ -33,7 +33,8 @@ export async function GET(request) {
              JOIN users u ON u.id = l.user_id
              JOIN books b ON b.id = l.book_id
              WHERE (l.status_denda = 'Tertunggak'
-                    OR (l.status = 'Sedang Dipinjam' AND CURRENT_DATE > l.tanggal_jatuh_tempo))
+                    OR ((l.status = 'Sedang Dipinjam' AND CURRENT_DATE > l.tanggal_jatuh_tempo)
+                    AND (l.status_perpanjangan = 'Diajukan' AND l.tanggal_pengajuan_perpanjangan > l.tanggal_jatuh_tempo)))
                    ${syaratCari}
              ORDER BY (l.status = 'Selesai') DESC, l.tanggal_jatuh_tempo ASC, l.id ASC`,
             nilai

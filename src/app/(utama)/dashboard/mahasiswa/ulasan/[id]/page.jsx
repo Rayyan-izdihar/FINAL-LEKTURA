@@ -47,15 +47,10 @@ export default function HalamanUlasan() {
 
         setLoading(true);
         try {
-            const res = await fetch('/api/reviews', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ loan_id: Number(id), rating, ulasan }),
-            });
-            const data = await res.json();
+            const hasil = await kirimAksi('/api/reviews', {loan_id: Number(id), rating, ulasan});
 
-            if (!res.ok) {
-                setError(data.pesan);
+            if (!hasil.ok) {
+                setError(hasil.pesan);
                 return;
             }
 

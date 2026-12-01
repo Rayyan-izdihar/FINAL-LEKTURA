@@ -61,6 +61,11 @@ export async function POST(request, { params }) {
 
 
             const baris = ubah.rows[0];
+            await db.query(
+                `DELETE FROM notifications
+                 WHERE loan_id = $1 AND tipe IN ('jatuh_tempo', 'denda_baru')`,
+                [baris.id]
+            );
             await buatNotifikasi(
                 {
                     userId: baris.user_id,

@@ -28,7 +28,8 @@ export async function GET(request) {
                     to_char(l.tanggal_pinjam, 'YYYY-MM-DD') AS tanggal_pinjam,
                     to_char(l.tanggal_jatuh_tempo, 'YYYY-MM-DD') AS tanggal_jatuh_tempo,
                     l.tanggal_jatuh_tempo - CURRENT_DATE AS sisa_hari,
-                    GREATEST(CURRENT_DATE - l.tanggal_jatuh_tempo, 0) AS hari_terlambat
+                    GREATEST(CURRENT_DATE - l.tanggal_jatuh_tempo, 0) AS hari_terlambat,
+                    (l.status_perpanjangan = 'Diajukan' AND l.tanggal_pengajuan_perpanjangan <= l.tanggal_jatuh_tempo) AS perpanjangan_lewat
              FROM loans l
              JOIN users u ON u.id = l.user_id
              JOIN books b ON b.id = l.book_id

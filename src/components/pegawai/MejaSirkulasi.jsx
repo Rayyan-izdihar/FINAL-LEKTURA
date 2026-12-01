@@ -22,7 +22,7 @@ function PilJatuhTempo({ sisa }) {
 
 // Meja pengembalian: cari pinjaman aktif, lalu proses pengembalian buku fisik.
 // `versi` berubah setiap ada aksi di halaman induk, sehingga daftar ini ikut dimuat ulang.
-export default function MejaSirkulasi({ versi, onSelesai }) {
+export default function MejaSirkulasi({ versi, onSelesai, onKePerpanjangan }) {
     const [cari, setCari] = useState('');
     const [q, setQ] = useState(''); // kata kunci yang dipakai untuk mengambil data (setelah ditekan Cari)
     const [daftar, setDaftar] = useState(null);
@@ -124,46 +124,61 @@ export default function MejaSirkulasi({ versi, onSelesai }) {
 
             {daftar?.length > 0 && (
                 <ul className="space-y-3">
-                    {daftar.map((item) => (
-                        <li key={item.id} className={kelasBaris}>
-                            <Sampul src={item.sampul} judul={item.judul} className="w-16 shrink-0 self-start sm:w-20" />
+                    {daftar.map((item) => {
+                        const adaPerpanjanganLewat = item.perpanjangan_lewat;
 
-                            <div className="min-w-0 flex-1">
-                                <span className={kelasPeminjam}>
-                                    <Avatar nama={item.nama} ukuran={26} />
-                                    <span className="font-medium">{item.nama}</span>
-                                    <span className="text-xs text-abu">{item.nim}</span>
-                                </span>
+                        return (
+                            <li key={item.id} className={kelasBaris}>
+                                <Sampul src={item.sampul} judul={item.judul} className="w-16 shrink-0 self-start sm:w-20" />
 
-                                <h3 className="mt-2 font-judul text-lg leading-snug">{item.judul}</h3>
-
-                                <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
-                                    <PilJatuhTempo sisa={item.sisa_hari} />
-
-                                    <span className="text-xs text-abu">
-                                        Jatuh tempo {formatTanggal(item.tanggal_jatuh_tempo)}
+                                <div className="min-w-0 flex-1">
+                                    <span className={kelasPeminjam}>
+                                        <Avatar nama={item.nama} ukuran={26} />
+                                        <span className="font-medium">{item.nama}</span>
+                                        <span className="text-xs text-abu">{item.nim}</span>
                                     </span>
+
+                                    <h3 className="mt-2 font-judul text-lg leading-snug">{item.judul}</h3>
+
+                                    <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
+                                        <PilJatuhTempo sisa={item.sisa_hari} />
+
+                                        <span className="text-xs text-abu">
+                                            Jatuh tempo {formatTanggal(item.tanggal_jatuh_tempo)}
+                                        </span>
+                                    </div>
+
+                                    {item.denda > 0 && (
+                                        <p className="mt-3 inline-block rounded-xl bg-koral/10 px-3 py-1.5 text-sm font-medium text-koral-tua">
+                                            Denda berjalan {formatRupiah(item.denda)}
+                                        </p>
+                                    )}
                                 </div>
 
-                                {item.denda > 0 && (
-                                    <p className="mt-3 inline-block rounded-xl bg-koral/10 px-3 py-1.5 text-sm font-medium text-koral-tua">
-                                        Denda berjalan {formatRupiah(item.denda)}
-                                    </p>
-                                )}
-                            </div>
+                                <div className={kelasAksi}>
+                                    {adaPerpanjanganLewat ? (
+                                        <button
+                                            type="button"
+                                            onClick={onKePerpanjangan}
+                                            className={`${kelasTombolKecil.garis} ${kelasTombolAksi}`}
+                                        >
+                                            Proses Perpanjangan Dulu
+                                        </button>
+                                    ) : (
+                                        <button
+                                            type="button"
+                                            onClick={() => bukaDialog(item)}
+                                            className={`${kelasTombolKecil.gelap} ${kelasTombolAksi}`}
+                                        >
+                                            <Undo2 size={14} aria-hidden="true" />
+                                            Proses pengembalian
+                                        </button>
+                                    )}
 
-                            <div className={kelasAksi}>
-                                <button
-                                    type="button"
-                                    onClick={() => bukaDialog(item)}
-                                    className={`${kelasTombolKecil.gelap} ${kelasTombolAksi}`}
-                                >
-                                    <Undo2 size={14} aria-hidden="true" />
-                                    Proses pengembalian
-                                </button>
-                            </div>
-                        </li>
-                    ))}
+                                </div>
+                            </li>
+                        )
+                    })}
                 </ul>
             )}
 

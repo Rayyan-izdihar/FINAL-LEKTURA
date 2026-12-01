@@ -233,8 +233,8 @@ export default function DashboardPegawai() {
                     )}
 
                     {tab === 'sirkulasi' && 
-                        <MejaSirkulasi versi={versi} onSelesai={selesai} 
-                    />}
+                        <MejaSirkulasi versi={versi} onSelesai={selesai} onKePerpanjangan={() => setTab('perpanjangan')} />
+                    }
 
                     {tab === 'denda' && (
                         <PelunasanDenda versi={versi} onSelesai={selesai} onKeSirkulasi={() => setTab('sirkulasi')} />
