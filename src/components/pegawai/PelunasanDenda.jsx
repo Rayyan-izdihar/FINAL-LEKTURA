@@ -13,7 +13,7 @@ import { kelasAksi, kelasBaris, kelasInput, kelasPeminjam, kelasTombol, kelasTom
 
 // Daftar denda tertunggak. Pelunasan hanya bisa dicatat untuk buku yang sudah dikembalikan,
 // karena denda pada buku yang belum kembali masih bertambah setiap hari.
-export default function PelunasanDenda({ versi, onSelesai, onKeSirkulasi }) {
+export default function PelunasanDenda({ versi, onSelesai, onKeSirkulasi, onKePerpanjangan }) {
     const [cari, setCari] = useState('');
     const [q, setQ] = useState('');
     const [daftar, setDaftar] = useState(null);
@@ -111,6 +111,7 @@ export default function PelunasanDenda({ versi, onSelesai, onKeSirkulasi }) {
                 <ul className="space-y-3">
                     {daftar.map((item) => {
                         const sudahKembali = item.status === 'Selesai';
+                        const adaPerpanjanganLewat = item.perpanjangan_lewat;
 
                         return (
                             <li key={item.id} className={kelasBaris}>
@@ -147,7 +148,7 @@ export default function PelunasanDenda({ versi, onSelesai, onKeSirkulasi }) {
                                         </p>
                                     </div>
 
-                                    {sudahKembali ? (
+                                    {sudahKembali && (
                                         <button
                                             type="button"
                                             onClick={() => setDipilih(item)}
@@ -155,7 +156,17 @@ export default function PelunasanDenda({ versi, onSelesai, onKeSirkulasi }) {
                                         >
                                             Catat pelunasan
                                         </button>
-                                    ) : (
+                                    )}
+                                    
+                                    {adaPerpanjanganLewat ? (
+                                        <button
+                                            type="button"
+                                            onClick={onKePerpanjangan}
+                                            className={`${kelasTombolKecil.garis} sm:w-full mt-2`}
+                                        >
+                                            Urus perpanjangan
+                                        </button>
+                                    ) : !sudahKembali ? (
                                         <button
                                             type="button"
                                             onClick={onKeSirkulasi}
@@ -163,7 +174,7 @@ export default function PelunasanDenda({ versi, onSelesai, onKeSirkulasi }) {
                                         >
                                             Proses pengembalian dulu
                                         </button>
-                                    )}
+                                    ) : null}
                                 </div>
                             </li>
                         );

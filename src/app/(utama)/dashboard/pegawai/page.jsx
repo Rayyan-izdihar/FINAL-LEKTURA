@@ -237,7 +237,7 @@ export default function DashboardPegawai() {
                     }
 
                     {tab === 'denda' && (
-                        <PelunasanDenda versi={versi} onSelesai={selesai} onKeSirkulasi={() => setTab('sirkulasi')} />
+                        <PelunasanDenda versi={versi} onSelesai={selesai} onKeSirkulasi={() => setTab('sirkulasi')} onKePerpanjangan={() => setTab('perpanjangan')} />
                     )}
                 </div>
             </section>

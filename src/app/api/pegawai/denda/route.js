@@ -24,6 +24,7 @@ export async function GET(request) {
             `SELECT l.id, l.status, u.nama, u.nim, b.judul, b.sampul, b.denda_per_hari, l.jumlah_denda,
                     to_char(l.tanggal_jatuh_tempo, 'YYYY-MM-DD') AS tanggal_jatuh_tempo,
                     to_char(l.tanggal_kembali, 'YYYY-MM-DD') AS tanggal_kembali,
+                    (l.status_perpanjangan = 'Diajukan' AND l.tanggal_pengajuan_perpanjangan <= l.tanggal_jatuh_tempo) AS perpanjangan_lewat,
                     CASE
                         WHEN l.status = 'Sedang Dipinjam'
                             THEN GREATEST(CURRENT_DATE - l.tanggal_jatuh_tempo, 0)
@@ -33,8 +34,7 @@ export async function GET(request) {
              JOIN users u ON u.id = l.user_id
              JOIN books b ON b.id = l.book_id
              WHERE (l.status_denda = 'Tertunggak'
-                    OR ((l.status = 'Sedang Dipinjam' AND CURRENT_DATE > l.tanggal_jatuh_tempo)
-                    AND (l.status_perpanjangan = 'Diajukan' AND l.tanggal_pengajuan_perpanjangan > l.tanggal_jatuh_tempo)))
+                    OR (l.status = 'Sedang Dipinjam' AND CURRENT_DATE > l.tanggal_jatuh_tempo))
                    ${syaratCari}
              ORDER BY (l.status = 'Selesai') DESC, l.tanggal_jatuh_tempo ASC, l.id ASC`,
             nilai

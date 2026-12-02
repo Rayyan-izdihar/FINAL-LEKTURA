@@ -49,6 +49,17 @@ export async function POST(request, { params }) {
             );
             const jatuhTempo = formatTanggal(ubah.rows[0].jatuh_tempo);
 
+            // Jatuh tempo bergeser ke besok, jadi pengingat dan peringatan terlambat yang lama tidak berlaku lagi.
+            // Hanya dihapus kalau tanggalnya memang bergeser. Kalau ditolak sebelum jatuh tempo, tanggalnya tetap,
+            // jadi pengingat jatuh tempo yang ada masih sah dan dibiarkan.
+            if (lama.lewat_jatuh_tempo) {
+                await db.query(
+                    `DELETE FROM notifications
+                     WHERE loan_id = $1 AND tipe IN ('jatuh_tempo', 'denda_baru')`,
+                    [lama.id]
+                );
+            }
+
             await buatNotifikasi(
                 {
                     userId: lama.user_id,

@@ -145,7 +145,6 @@ VALUES
     (4, 25, 'pinjam_disetujui', 'Peminjaman buku "Algoritma dan Struktur Data" telah disetujui. Lama pinjam 14 hari.', TRUE, CURRENT_TIMESTAMP - INTERVAL '19 days'),
     (4, 26, 'pinjam_disetujui', 'Peminjaman buku "Pengantar Ilmu Hukum" telah disetujui. Lama pinjam 14 hari.', TRUE, CURRENT_TIMESTAMP - INTERVAL '2 days'),
     (6, 27, 'pinjam_disetujui', 'Peminjaman buku "Filosofi Teras" telah disetujui. Lama pinjam 7 hari.', TRUE, CURRENT_TIMESTAMP - INTERVAL '15 days'),
-    (3, 1, 'jatuh_tempo', 'Buku "Dasar-Dasar Pemrograman Web" jatuh tempo hari ini. Segera kembalikan agar tidak terkena denda.', TRUE, CURRENT_TIMESTAMP - INTERVAL '3 days'),
     (3, 1, 'denda_baru', 'Buku "Dasar-Dasar Pemrograman Web" telah melewati tanggal jatuh tempo. Denda akan terus bertambah selama buku belum dikembalikan.', FALSE, CURRENT_TIMESTAMP - INTERVAL '2 day'),
     (4, 9, 'jatuh_tempo', 'Buku "Laskar Pelangi" jatuh tempo hari ini. Segera kembalikan agar tidak terkena denda.', FALSE, CURRENT_TIMESTAMP),
     (6, 14, 'jatuh_tempo', 'Buku "Atomic Habits" jatuh tempo besok. Segera kembalikan atau ajukan perpanjangan.', FALSE, CURRENT_TIMESTAMP),
@@ -157,7 +156,6 @@ VALUES
     (5, 20, 'perpanjangan_ditolak', 'Perpanjangan buku "Bumi Manusia" ditolak. Kembalikan buku sebelum jatuh tempo.', FALSE, CURRENT_TIMESTAMP - INTERVAL '1 day'),
     (5, 24, 'pinjam_ditolak', 'Pengajuan buku "Fisika Dasar Universitas" ditolak. Alasan: kartu identitas belum dibawa saat verifikasi.', FALSE, CURRENT_TIMESTAMP - INTERVAL '3 days'),
     (5, 28, 'pinjam_disetujui', 'Peminjaman buku "Pemrograman Python untuk Pemula" telah disetujui. Lama pinjam 7 hari.', TRUE, CURRENT_TIMESTAMP - INTERVAL '9 days'),
-    (5, 28, 'jatuh_tempo', 'Buku "Pemrograman Python untuk Pemula" jatuh tempo hari ini. Segera kembalikan agar tidak terkena denda.', TRUE, CURRENT_TIMESTAMP - INTERVAL '3 days'),
     (5, 28, 'denda_baru', 'Buku "Pemrograman Python untuk Pemula" telah melewati tanggal jatuh tempo. Denda akan terus bertambah selama buku belum dikembalikan.', TRUE, CURRENT_TIMESTAMP - INTERVAL '2 days');
 
 UPDATE loans

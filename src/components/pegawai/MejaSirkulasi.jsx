@@ -162,7 +162,7 @@ export default function MejaSirkulasi({ versi, onSelesai, onKePerpanjangan }) {
                                             onClick={onKePerpanjangan}
                                             className={`${kelasTombolKecil.garis} ${kelasTombolAksi}`}
                                         >
-                                            Proses Perpanjangan Dulu
+                                            Proses perpanjangan dulu
                                         </button>
                                     ) : (
                                         <button

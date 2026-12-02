@@ -65,6 +65,9 @@ export async function POST(request, { params }) {
                 pinjaman.book_id,
             ]);
 
+            
+            await db.query("DELETE FROM notifications WHERE loan_id = $1 AND tipe = 'jatuh_tempo'", [id]);
+
             if (denda > 0) {
                 await buatNotifikasi(
                     {

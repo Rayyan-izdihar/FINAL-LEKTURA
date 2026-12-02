@@ -19,8 +19,7 @@ export async function GET() {
                 -- sama dengan daftar di tab Denda: sudah tercatat tertunggak, atau masih dipinjam tetapi lewat jatuh tempo
                 (SELECT COUNT(*) FROM loans
                   WHERE status_denda = 'Tertunggak'
-                     OR ((status = 'Sedang Dipinjam' AND CURRENT_DATE > tanggal_jatuh_tempo)
-                     AND (status_perpanjangan = 'Diajukan' AND tanggal_pengajuan_perpanjangan > tanggal_jatuh_tempo))) AS tertunggak`
+                     OR (status = 'Sedang Dipinjam' AND CURRENT_DATE > tanggal_jatuh_tempo)) AS tertunggak`
         );
 
 
