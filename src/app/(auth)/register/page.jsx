@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useState } from 'react';
+import { Eye, EyeOff } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import InputField from '@/components/InputField';
 import { kelasTombol } from '@/lib/gaya';
@@ -13,6 +14,7 @@ export default function HalamanRegister() {
         email: '',
         password: '',
     });
+    const [showPass, setShowPass] = useState(false);
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
 
@@ -90,16 +92,25 @@ export default function HalamanRegister() {
                     required
                 />
 
-                <InputField
-                    label="Password (minimal 8 karakter)"
-                    name="password"
-                    type="password"
-                    autoComplete="new-password"
-                    minLength={8}
-                    value={form.password}
-                    onChange={ubahInput}
-                    required
-                />
+                <div className="relative">
+                    <InputField
+                        label="Password (minimal 8 karakter)"
+                        name="password"
+                        type={showPass ? 'text' : 'password'}
+                        autoComplete="new-password"
+                        value={form.password}
+                        onChange={ubahInput}
+                        required
+                    />
+                    <button                        
+                        type="button"
+                        onClick={() => setShowPass(!showPass)}
+                        aria-label={showPass ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
+                        className="absolute right-3 top-[32px] w-8 h-8 rounded-full flex items-center justify-center text-tinta-lembut hover:bg-tinta/5"
+                    >
+                        {showPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    </button>
+                </div>
 
                 <button type="submit" disabled={loading} className={`${kelasTombol.koral} w-full`}>
                     {loading ? 'Memproses...' : 'Daftar'}

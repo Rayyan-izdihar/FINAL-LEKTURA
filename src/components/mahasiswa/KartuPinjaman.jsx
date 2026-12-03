@@ -65,10 +65,6 @@ export default function KartuPinjaman({ pinjaman, onUbah }) {
                 <div className="flex flex-wrap items-center gap-2">
                     <StatusPil nada={menunggu ? 'kuning' : 'tinta'}>{pinjaman.status}</StatusPil>
 
-                    {menunggu && perluAntre && !stokHabis && (
-                        <StatusPil nada="netral">Antrean ke-{pinjaman.posisi_antrean}</StatusPil>
-                    )}
-
                     {!menunggu && <StatusPil nada={nadaSisaHari(pinjaman.sisa_hari)}>{teksSisaHari(pinjaman.sisa_hari)}</StatusPil>}
 
                     {pinjaman.status_perpanjangan !== 'Tidak Ada' && (

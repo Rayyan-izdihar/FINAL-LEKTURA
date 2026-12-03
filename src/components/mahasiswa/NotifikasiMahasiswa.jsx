@@ -170,7 +170,7 @@ export default function NotifikasiMahasiswa() {
                                         <button
                                             type="button"
                                             onClick={() => tandaiDibaca(n.id)}
-                                            className="mt-2 cursor-pointer text-xs font-medium underline underline-offset-4 hover:text-koral-tua"
+                                            className="mt-1 cursor-pointer text-xs font-medium underline underline-offset-4 px-3 py-2 hover:text-koral-tua"
                                         >
                                             Tandai dibaca
                                         </button>

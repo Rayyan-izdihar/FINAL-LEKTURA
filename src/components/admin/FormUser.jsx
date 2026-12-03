@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { Eye, EyeOff } from 'lucide-react';
 import KolomForm from '@/components/KolomForm';
 import { kirimAksi } from '@/lib/aksi';
 import { kelasInput, kelasTombol } from '@/lib/gaya';
@@ -24,6 +25,7 @@ export default function FormUser({ pengguna, saya, onSukses, onBatal }) {
         role: pengguna?.role ?? 'mahasiswa',
         aktif: pengguna?.aktif ?? true,
     });
+    const [showPass, setShowPass] = useState(false);
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
 
@@ -120,16 +122,26 @@ export default function FormUser({ pengguna, saya, onSukses, onBatal }) {
 
             {!ubah && (
                 <KolomForm label="Password" petunjuk="Minimal 7 karakter.">
-                    <input
-                        name="password"
-                        type="password"
-                        autoComplete="new-password"
-                        value={form.password}
-                        onChange={ubahInput}
-                        minLength={8}
-                        required
-                        className={kelasInput}
-                    />
+                    <div className="relative">
+                        <input
+                            name="password"
+                            type={showPass ? 'text' : 'password'}
+                            autoComplete="new-password"
+                            value={form.password}
+                            onChange={ubahInput}
+                            minLength={8}
+                            required
+                            className={`${kelasInput}  [&::-ms-reveal]:hidden [&::-ms-clear]:hidden [&::-webkit-credentials-auto-fill-button]:hidden`}
+                        />
+                        <button                        
+                            type="button"
+                            onClick={() => setShowPass(!showPass)}
+                            aria-label={showPass ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
+                            className="absolute right-3 top-[6px] w-8 h-8 rounded-full flex items-center justify-center text-tinta-lembut hover:bg-tinta/5"
+                        >
+                            {showPass ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                        </button>
+                    </div>
                 </KolomForm>
             )}
 

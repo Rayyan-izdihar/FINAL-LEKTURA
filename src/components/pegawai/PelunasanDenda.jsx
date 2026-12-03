@@ -118,11 +118,17 @@ export default function PelunasanDenda({ versi, onSelesai, onKeSirkulasi, onKePe
                                 <Sampul src={item.sampul} judul={item.judul} className="w-16 shrink-0 self-start sm:w-20" />
 
                                 <div className="min-w-0 flex-1">
-                                    {sudahKembali ? (
-                                        <StatusPil nada="hijau">Sudah dikembalikan</StatusPil>
-                                    ) : (
-                                        <StatusPil nada="kuning">Belum dikembalikan, denda masih bertambah</StatusPil>
-                                    )}
+                                    <div className="flex flex-wrap items-center gap-2">
+                                        {sudahKembali ? (
+                                            <StatusPil nada="hijau">Sudah dikembalikan</StatusPil>
+                                        ) : (
+                                            <StatusPil nada="kuning">Belum dikembalikan, denda masih bertambah</StatusPil>
+                                        )}
+
+                                        {adaPerpanjanganLewat && (
+                                            <StatusPil nada="koral">Ada pengajuan perpanjangan</StatusPil>
+                                        )}                                        
+                                    </div>
 
                                     <h3 className="mt-2 font-judul text-lg leading-snug">{item.judul}</h3>
 

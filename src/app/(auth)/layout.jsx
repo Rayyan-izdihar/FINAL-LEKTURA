@@ -19,7 +19,7 @@ export default function LayoutAuth({ children }) {
 
                         <Link
                             href="/"
-                            className={`flex items-center group gap-2 ${kelasTombolKecil.gelap}`}
+                            className={`flex items-center group pl-2 ${kelasTombolKecil.gelap}`}
                         >
                             <span className="flex size-7 items-center justify-center rounded-full bg-krem/15 transition-transform group-hover:-translate-x-0.5">
                                 <ChevronLeft size={14} />
