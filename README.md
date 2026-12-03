@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="#tentang-lektura">Tentang</a> · <a href="#fitur">Fitur</a> · <a href="#preview">Preview</a> · <a href="#teknologi">Teknologi</a> · <a href="#instalasi">Instalasi</a> · <a href="#akun-demo">Akun Demo</a> · <a href="#pengujian">Pengujian</a> · <a href="#database">Database</a> · <a href="#keamanan">Keamanan</a>
+  <a href="#tentang-lektura">Tentang</a> · <a href="#fitur">Fitur</a> · <a href="#preview">Preview</a> · <a href="#teknologi">Teknologi</a> · <a href="#instalasi">Instalasi</a> · <a href="#akun-demo">Akun Demo</a> · <a href="#pengujian">Pengujian</a> · <a href="#struktur">Struktur</a> · <a href="#database">Database</a> · <a href="#keamanan">Keamanan</a>
 </p>
 
 ---
@@ -26,6 +26,7 @@ Aplikasi ini dirancang untuk melayani empat jenis pengguna: Guest, Mahasiswa, Pe
 
 LEKTURA dikembangkan sebagai proyek **Tugas Final Praktikum Pemrograman Web 2026**. Fokus pengembangannya adalah menghadirkan alur layanan perpustakaan yang terintegrasi, mudah digunakan, dan memiliki pencatatan transaksi yang tertata.
 
+<a id="fitur"></a>
 ## ✨ Fitur
 
 <table>
@@ -64,21 +65,53 @@ LEKTURA dikembangkan sebagai proyek **Tugas Final Praktikum Pemrograman Web 2026
   </tr>
 </table>
 
+<a id="preview"></a>
 ## 🖼️ Preview
 
-<p align="center">
-  <img src="docs/halaman-beranda.png" alt="Beranda LEKTURA" width="49%" />
-  <img src="docs/halaman-katalog.png" alt="Katalog buku LEKTURA" width="49%" />
-</p>
-<p align="center">
-  <img src="docs/halaman-penguman.png" alt="Halaman pengumuman" width="49%" />
-  <img src="docs/dashboard-mahasiswa.png" alt="Dashboard mahasiswa" width="49%" />
-</p>
-<p align="center">
-  <img src="docs/dashboard-admin.png" alt="Dashboard admin" width="49%" />
-  <img src="docs/eksport-analitik.png" alt="Dashboard admin" width="49%" />
-</p>
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/halaman-beranda.png" alt="Beranda LEKTURA" width="100%" /><br />
+      <strong>Beranda</strong>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/halaman-katalog.png" alt="Katalog buku LEKTURA" width="100%" /><br />
+      <strong>Katalog Buku</strong>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/dashboard-pegawai.png" alt="Dashboard pegawai" width="100%" /><br />
+      <strong>Dashboard Pegawai</strong>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/halaman-pengumuman.png" alt="Halaman pengumuman" width="100%" /><br />
+      <strong>Pengumuman</strong>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/dashboard-admin.png" alt="Dashboard admin" width="100%" /><br />
+      <strong>Dashboard Admin</strong>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/eksport-analitik.png" alt="Halaman ekspor dan analitik laporan" width="100%" /><br />
+      <strong>Ekspor &amp; Analitik</strong>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/dashboard-mahasiswa.png" alt="Dashboard mahasiswa" width="100%" /><br />
+      <strong>Dashboard Mahasiswa</strong>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/notifikasi-mahasiswa.png" alt="Sistem notifikasi mahasiswa" width="100%" /><br />
+      <strong>Notifikasi Mahasiswa</strong>
+    </td>
+  </tr>
+</table>
 
+<a id="teknologi"></a>
 ## 🧰 Teknologi
 
 | Bagian | Teknologi | Kegunaan |
@@ -96,6 +129,7 @@ LEKTURA dikembangkan sebagai proyek **Tugas Final Praktikum Pemrograman Web 2026
 
 **Pendekatan database:** LEKTURA menggunakan raw SQL melalui `pg`, tanpa ORM seperti Prisma atau Sequelize. Query yang menerima input menggunakan parameter SQL.
 
+<a id="instalasi"></a>
 ## 🚀 Instalasi
 
 ### Prasyarat
@@ -126,10 +160,20 @@ psql -U postgres -d lektura -f db/lektura-seed.sql
 
 ### 3. Atur environment variable
 
-Buat `.env.local` di direktori utama proyek. Lalu, esuaikan nilainya dengan konfigurasi PostgreSQL milikmu:
+Salin `.env.example` menjadi `.env.local` di direktori utama proyek:
+
+```bash
+# Windows (PowerShell)
+copy .env.example .env.local
+
+# macOS / Linux
+cp .env.example .env.local
+```
+
+Lalu buka `.env.local` dan sesuaikan nilainya dengan konfigurasi PostgreSQL milikmu. Ganti `YOUR_PASSWORD` dengan password PostgreSQL:
 
 ```env
-DATABASE_URL=postgresql://postgres:password_postgres@localhost:5432/lektura
+DATABASE_URL=postgresql://postgres:YOUR_PASSWORD@localhost:5432/lektura
 JWT_SECRET=ganti_dengan_secret_acak_yang_panjang
 ```
 
@@ -155,6 +199,7 @@ Buka **[http://localhost:3000](http://localhost:3000)**. Halaman login tersedia 
 | `npm run build` | Membuat production build |
 | `npm start` | Menjalankan hasil build production |
 
+<a id="akun-demo"></a>
 ## 🔑 Akun Demo
 
 Gunakan akun berikut melalui **[http://localhost:3000/login](http://localhost:3000/login)** setelah menjalankan file seed. Seluruh akun dan password berasal dari `db/lektura-seed.sql`.
@@ -165,7 +210,7 @@ Gunakan akun berikut melalui **[http://localhost:3000/login](http://localhost:30
 | Pegawai | `pegawai@kampus.ac.id` | `Pegawai123!` | Operasional perpustakaan |
 | Mahasiswa — Nadia | `nadia@kampus.ac.id` | `Mhs123!` | Denda berjalan; peminjaman baru diblokir |
 | Mahasiswa — Bima | `bima@kampus.ac.id` | `Mhs456!` | Beberapa status transaksi |
-| Mahasiswa — Citra | `citra@kampus.ac.id` | `Mhs123!` | Riwayat transaksi dan ulasan |
+| Mahasiswa — Citra | `citra@kampus.ac.id` | `Mhs123!` | Riwayat transaksi, ulasan, dan perpanjangan lewat |
 | Mahasiswa — Dimas | `dimas@kampus.ac.id` | `Mhs123!` | Jatuh tempo H-1; perpanjangan disetujui |
 | Mahasiswa — Eka | `eka@kampus.ac.id` | `Mhs123!` | Akun nonaktif; uji penolakan login |
 | Mahasiswa — Farhan | `farhan@kampus.ac.id` | `Mhs123!` | Denda tertunggak setelah pengembalian |
@@ -173,29 +218,31 @@ Gunakan akun berikut melalui **[http://localhost:3000/login](http://localhost:30
 
 > Akun demo hanya untuk pengujian lokal. Jangan gunakan kredensial ini pada deployment atau data sungguhan.
 
+<a id="pengujian"></a>
 ## 🧪 Skenario Pengujian
 
 Pengujian berikut dilakukan secara manual menggunakan akun demo. Hasil yang diharapkan:
 
-| No. | Skenario | Hasil yang diharapkan |
-|---:|---|---|
-| 1 | Login dan pembatasan role | Setiap role diarahkan ke dashboard yang sesuai dan tidak dapat membuka halaman role lain. |
-| 2 | Login akun nonaktif (Eka) | Login ditolak karena akun dinonaktifkan. |
-| 3 | Registrasi mahasiswa | Email kampus `.ac.id` diterima; email tidak sesuai dan data duplikat ditolak. |
-| 4 | Katalog dan detail buku | Pencarian, filter kategori, detail, dan informasi stok sesuai data. Buku tanpa stok tidak dapat diajukan. |
-| 5 | Pengajuan peminjaman | Pengajuan muncul dengan status **Menunggu Konfirmasi**. |
-| 6 | Persetujuan / penolakan pegawai | Status transaksi dan stok diperbarui; mahasiswa menerima notifikasi keputusan. |
-| 7 | Perpanjangan | Pegawai dapat menyetujui atau menolak; keputusan tampil pada notifikasi. Jika disetujui, jatuh tempo diperbarui. |
-| 8 | Pengembalian dan denda | Pengembalian tepat waktu tidak menghasilkan denda; keterlambatan dihitung dari tarif harian buku. |
-| 9 | Pelunasan denda | Status denda menjadi **Lunas** setelah dicatat oleh pegawai. |
-| 10 | Notification Log System | Notifikasi keputusan, pengingat jatuh tempo, dan denda tampil; status baca dapat diperbarui. |
-| 11 | Analitik dan ekspor | Admin melihat ringkasan dan dapat mengunduh laporan transaksi serta denda `.xlsx`. |
-| 12 | Proteksi API | Endpoint privat menolak sesi tanpa autentikasi (**401**) dan role tanpa izin (**403**). |
+| No. | Skenario | Hasil yang diharapkan | Status |
+|---:|---|---|:---:|
+| 1 | Login dan pembatasan role | Setiap role diarahkan ke dashboard yang sesuai dan tidak dapat membuka halaman role lain. | ✅ |
+| 2 | Login akun nonaktif (Eka) | Login ditolak karena akun dinonaktifkan. | ✅ |
+| 3 | Registrasi mahasiswa | Email kampus `.ac.id` dan format NIM `A001122233` diterima; email atau NIM tidak sesuai dan data duplikat ditolak. | ✅ |
+| 4 | Katalog dan detail buku | Pencarian, filter kategori, detail, dan informasi stok sesuai data. Buku tanpa stok tidak dapat diajukan. | ✅ |
+| 5 | Pengajuan peminjaman | Pengajuan muncul dengan status **Menunggu Konfirmasi**. | ✅ |
+| 6 | Persetujuan / penolakan pegawai | Status transaksi dan stok diperbarui; mahasiswa menerima notifikasi keputusan. | ✅ |
+| 7 | Perpanjangan | Pegawai dapat menyetujui atau menolak; keputusan tampil pada notifikasi. Jika disetujui, jatuh tempo diperbarui. | ✅ |
+| 8 | Pengembalian dan denda | Pengembalian tepat waktu tidak menghasilkan denda; keterlambatan dihitung dari tarif harian buku. | ✅ |
+| 9 | Pelunasan denda | Status denda menjadi **Lunas** setelah dicatat oleh pegawai. | ✅ |
+| 10 | Notification Log System | Notifikasi keputusan, pengingat jatuh tempo, dan denda tampil; status baca dapat diperbarui. | ✅ |
+| 11 | Analitik dan ekspor | Admin melihat ringkasan dan dapat mengunduh laporan transaksi serta denda `.xlsx`. | ✅ |
+| 12 | Proteksi API | Endpoint privat menolak sesi tanpa autentikasi (**401**) dan role tanpa izin (**403**). | ✅ |
 
 Status transaksi yang digunakan: `Menunggu Konfirmasi`, `Sedang Dipinjam`, `Ditolak`, dan `Selesai`. Status perpanjangan: `Tidak Ada`, `Diajukan`, `Disetujui`, dan `Ditolak`. Status denda: `Tidak Ada`, `Tertunggak`, dan `Lunas`; label **Berjalan** dihitung ketika pinjaman aktif melewati jatuh tempo.
 
 Belum ada script pengujian otomatis khusus. Gunakan skenario di atas untuk pengujian manual, serta `npm run lint` dan `npm run build` untuk pemeriksaan kode.
 
+<a id="struktur"></a>
 ## 📁 Struktur Proyek
 
 ```text
@@ -219,6 +266,7 @@ FINAL-LEKTURA/
 └── README.md
 ```
 
+<a id="database"></a>
 ## 🗃️ Database dan Relasi
 
 LEKTURA menggunakan delapan tabel utama. Foreign key dan constraint PostgreSQL menjaga hubungan serta konsistensi data.
@@ -258,6 +306,7 @@ erDiagram
 
 - Proses yang mengubah beberapa data menggunakan transaksi PostgreSQL agar perubahan tetap konsisten.
 
+<a id="keamanan"></a>
 ## 🔒 Keamanan dan Catatan Implementasi
 
 - Password di-hash menggunakan **bcryptjs** sebelum disimpan.
